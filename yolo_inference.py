@@ -1,26 +1,30 @@
+import argparse
+from pathlib import Path
+
 from ultralytics import YOLO
 
-import utils
 
-model = YOLO("Models/best.pt")
-
-# results = model.predict('Input_videos/08fd33_4.mp4',save=True)
-
-# model = YOLO('yolov8l.yaml').load('Models/yolov8/yolov8l.pt')
-
-model.predict('Input_videos/08fd33_4.mp4',save=True)
-
-# trying to predict the frames
-# frames = utils.read_video('Input_videos/08fd33_4.mp4')
-# batch_size = 20
-# results = []
-# for i in range(0,len(frames),batch_size):
-#     batch = frames[i:i+batch_size]
-#     results_batch = model.predict(batch, conf=0.8, save=True)
-#     results += results_batch
+def parse_args():
+    parser = argparse.ArgumentParser(description="Run direct YOLO inference on a football video.")
+    parser.add_argument("--input", default="Input_videos/08fd33_4.mp4", help="Path to the input video.")
+    parser.add_argument("--model", default="Models/best.pt", help="Path to the YOLO model weights.")
+    parser.add_argument("--conf", type=float, default=0.25, help="Detection confidence threshold.")
+    return parser.parse_args()
 
 
-# print(results[0])
-# print('=====================================')
-# for box in results[0].boxes:
-#     print(box)
+def main():
+    args = parse_args()
+    input_path = Path(args.input)
+    model_path = Path(args.model)
+
+    if not input_path.is_file():
+        raise FileNotFoundError(f"Input video not found: {input_path}")
+    if not model_path.is_file():
+        raise FileNotFoundError(f"YOLO model not found: {model_path}")
+
+    model = YOLO(str(model_path))
+    model.predict(str(input_path), conf=args.conf, save=True)
+
+
+if __name__ == "__main__":
+    main()

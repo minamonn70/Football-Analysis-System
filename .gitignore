@@ -13,3 +13,10 @@ training/football-players-detection-1
 
 output_videos/*
 !output_videos/.gitkeep
+
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/

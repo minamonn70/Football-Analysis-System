@@ -175,4 +175,5 @@ dependencies:
       - tzdata==2024.1
       - ultralytics==8.2.72
       - ultralytics-thop==2.0.0
-prefix: C:\ProgramData\anaconda3\envs\Football_Analysis
+      - supervision==0.23.0
+      - roboflow==1.1.37
